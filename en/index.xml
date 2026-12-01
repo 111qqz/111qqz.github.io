@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>111qqz's blog</title><link>https://111qqz.com/en/</link><description>Recent content on 111qqz's blog</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>hust.111qqz@gmail.com (111qqz)</managingEditor><webMaster>hust.111qqz@gmail.com (111qqz)</webMaster><copyright>© 2011-2026 111qqz</copyright><lastBuildDate>Sat, 28 Nov 2026 21:00:00 +0800</lastBuildDate><atom:link href="https://111qqz.com/en/index.xml" rel="self" type="application/rss+xml"/><item><title>caffe 源码阅读笔记</title><link>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/caffe-notes/2020-06-30-caffe-source-code-analysis/</link><pubDate>Tue, 30 Jun 2020 19:47:02 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/caffe-notes/2020-06-30-caffe-source-code-analysis/</guid><description>&lt;p&gt;caffe做部署是YYDS!&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>111qqz's blog</title><link>https://111qqz.com/en/</link><description>Recent content on 111qqz's blog</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>hust.111qqz@gmail.com (111qqz)</managingEditor><webMaster>hust.111qqz@gmail.com (111qqz)</webMaster><copyright>© 2011-2026 111qqz</copyright><lastBuildDate>Tue, 01 Dec 2026 18:40:00 +0800</lastBuildDate><atom:link href="https://111qqz.com/en/index.xml" rel="self" type="application/rss+xml"/><item><title>caffe 源码阅读笔记</title><link>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/caffe-notes/2020-06-30-caffe-source-code-analysis/</link><pubDate>Tue, 30 Jun 2020 19:47:02 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/caffe-notes/2020-06-30-caffe-source-code-analysis/</guid><description>&lt;p&gt;caffe做部署是YYDS!&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;a href="https://111qqz.github.io/2020/01/caffe-source-code-analysis-part1/" target="_blank" rel="noreferrer"&gt;blob&lt;/a&gt;&lt;/p&gt;
@@ -33,7 +33,33 @@
 &lt;li&gt;
 &lt;p&gt;&lt;a href="https://111qqz.github.io/2020/05/caffe-source-code-analysis-part11/" target="_blank" rel="noreferrer"&gt;argmax&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
-&lt;/ol&gt;</description></item><item><title>被赛百味打乱的一周</title><link>https://111qqz.com/en/post/%E7%94%9F%E6%B4%BB/2026-11-28-subway-ruined-week/</link><pubDate>Sat, 28 Nov 2026 21:00:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E7%94%9F%E6%B4%BB/2026-11-28-subway-ruined-week/</guid><description>&lt;p&gt;上周六，11 月 21 号，晚上六点半吃了赛百味，七点左右就开始胃不舒服了。&lt;/p&gt;
+&lt;/ol&gt;</description></item><item><title>从 20bc:5125 到 057e:2009：追踪北通手柄在 Linux 下的 XInput 断连与修复</title><link>https://111qqz.com/en/post/%E5%B7%A5%E7%A8%8B/linux/2026-12-01-beitong-kp40c-xpad-xusb10-handshake/</link><pubDate>Tue, 01 Dec 2026 18:40:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E5%B7%A5%E7%A8%8B/linux/2026-12-01-beitong-kp40c-xpad-xusb10-handshake/</guid><description>&lt;h2 class="relative group"&gt;TL;DR
+ &lt;div id="tldr" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tldr" aria-label="Anchor"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;北通鲲鹏 40（BTP-KP40C）有线插入 Linux 后，先以 XInput 身份（&lt;code&gt;20bc:5125&lt;/code&gt;）枚举成功，约 1.5 秒后设备主动断开，重新枚举为 Switch 模式（&lt;code&gt;057e:2009&lt;/code&gt;）。&lt;/li&gt;
+&lt;li&gt;根因不是 hid_nintendo 抢设备，而是原版 xpad 驱动缺少 Microsoft OS 描述符握手——设备固件把这个握手当作“我在 Windows 上”的信号，收不到就回落。&lt;/li&gt;
+&lt;li&gt;上游 v3 补丁（&lt;code&gt;[PATCH v3] Input: xpad - add support for Beitong KP series controllers&lt;/code&gt;）尚未进 mainline，CachyOS 也没有收录。&lt;/li&gt;
+&lt;li&gt;基于内核 v7.3.3 源码打补丁，通过 DKMS 安装，真实手柄 evtest 验证 47 秒全按键无断连。&lt;/li&gt;
+&lt;li&gt;重启持久化机制已确认（DKMS AUTOINSTALL + &lt;code&gt;updates/dkms&lt;/code&gt; 路径优先级），但&lt;strong&gt;未实际重启验证&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 class="relative group"&gt;背景
+ &lt;div id="背景" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%83%8c%e6%99%af" aria-label="Anchor"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h2&gt;
+&lt;p&gt;机器是 ThinkPad X220，系统 CachyOS Linux，内核 &lt;code&gt;7.3.3-1-cachyos&lt;/code&gt;（Clang 23.1.4 + ThinLTO 编译）。手柄是北通鲲鹏 40（BTP-KP40C），USB-C 有线连接，目标是跑 XInput 模式，然后在 RetroArch 和 PPSSPP 里用。&lt;/p&gt;</description></item><item><title>被赛百味打乱的一周</title><link>https://111qqz.com/en/post/%E7%94%9F%E6%B4%BB/2026-11-28-subway-ruined-week/</link><pubDate>Sat, 28 Nov 2026 21:00:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E7%94%9F%E6%B4%BB/2026-11-28-subway-ruined-week/</guid><description>&lt;p&gt;上周六，11 月 21 号，晚上六点半吃了赛百味，七点左右就开始胃不舒服了。&lt;/p&gt;
 &lt;p&gt;一开始只是胃胀，到了晚上十点连着吐了三次，半夜十二点又吐了两次。后面就是腹泻、脱水。从周六晚上一直到周二，基本只喝水和电解质饮料，没正经吃过东西。比较神奇的是，这么长时间没吃饭，居然完全不觉得饿，也吃不下东西。&lt;/p&gt;</description></item><item><title>GPU Memory Access: Coalescing, Shared Memory Tiling and Bank Conflicts</title><link>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-20-gpu-memory-access-coalescing-shared-memory/</link><pubDate>Fri, 20 Nov 2026 19:00:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-20-gpu-memory-access-coalescing-shared-memory/</guid><description>&lt;p&gt;上一篇写 &lt;a href="https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-14-gpu-execution-model-latency-hiding/" &gt;Latency Hiding&lt;/a&gt; 的时候，关注的是 GPU 如何在等待内存返回数据的几百个 cycle 里保持计算单元忙碌。结论是：靠大量 Resident Warp 交替执行，让等待期间不空转。&lt;/p&gt;
 &lt;p&gt;但写完之后我发现自己跳过了另一个问题——即使 Warp 切换做得再好，&lt;strong&gt;如果内存访问本身就浪费了大量带宽&lt;/strong&gt;，延迟隐藏也救不回来。&lt;/p&gt;</description></item><item><title>Memory Banking：为什么不同的内存地址，不一定能同时访问？</title><link>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-18-memory-banking-bank-conflict/</link><pubDate>Wed, 18 Nov 2026 20:40:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-18-memory-banking-bank-conflict/</guid><description>&lt;p&gt;之前写 &lt;a href="https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-11-12-register-cache-tiling-data-reuse/" &gt;Register Tiling 和 Cache Tiling&lt;/a&gt; 的时候，提到了 GPU 上的高性能 GEMM kernel 会把输入矩阵的 tile 搬到 &lt;a href="https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-10-21-gpu-memory-hierarchy-data-movement/" &gt;Shared Memory&lt;/a&gt;。当时只关注了 data reuse 的部分。&lt;/p&gt;
 &lt;p&gt;后来在看矩阵转置的 CUDA 实现时，碰到了一行让我停下来的代码：&lt;/p&gt;
@@ -271,5 +297,4 @@ $$ \Delta W = BA $$&lt;p&gt;其中 \(B \in \mathbb{R}^{m \times r}\)，\(A \in \
  &lt;/span&gt;
  
 &lt;/h2&gt;
-&lt;p&gt;上一篇聊&lt;a href="https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-10-17-distribution-shift-and-extrapolation/" &gt;分布偏移与外推&lt;/a&gt;的时候，我把关注点放在了训练数据与生产环境之间的不一致上：模型在离线测试集上哪怕拿到了 98% 的高分，一旦现实环境发生 Covariate Shift 或者流形外推，线上的预测能力依然可能迅速滑坡。&lt;/p&gt;</description></item><item><title>从价格发现到流动性螺旋：股票市场为什么需要“国家队”？</title><link>https://111qqz.com/en/post/%E9%87%91%E8%9E%8D/2026-10-17-why-stock-market-needs-national-team/</link><pubDate>Sat, 17 Oct 2026 20:45:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/en/post/%E9%87%91%E8%9E%8D/2026-10-17-why-stock-market-needs-national-team/</guid><description>&lt;p&gt;在很长一段时间里，我对股票市场的理解非常机械，甚至带着一种理所当然的工程偏见。&lt;/p&gt;
-&lt;p&gt;作为一个长期和分布式系统、性能优化与反馈控制打交道的工程师，我习惯把撮合引擎看作一个纯粹的分布式信息处理系统：全市场的参与者带着各自的信息、算力和风险偏好，用真金白银在订单簿上挂单出清。价格上涨，说明对未来的盈利预期转好；价格下跌，说明基本面恶化或风险溢价上升。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;上一篇聊&lt;a href="https://111qqz.com/en/post/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/2026-10-17-distribution-shift-and-extrapolation/" &gt;分布偏移与外推&lt;/a&gt;的时候，我把关注点放在了训练数据与生产环境之间的不一致上：模型在离线测试集上哪怕拿到了 98% 的高分，一旦现实环境发生 Covariate Shift 或者流形外推，线上的预测能力依然可能迅速滑坡。&lt;/p&gt;</description></item></channel></rss>

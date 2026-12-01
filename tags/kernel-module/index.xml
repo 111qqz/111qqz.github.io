@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kernel-Module on 111qqz的小窝</title><link>https://111qqz.com/tags/kernel-module/</link><description>Recent content in Kernel-Module on 111qqz的小窝</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><managingEditor>hust.111qqz@gmail.com (111qqz)</managingEditor><webMaster>hust.111qqz@gmail.com (111qqz)</webMaster><copyright>© 2011-2026 111qqz</copyright><lastBuildDate>Tue, 01 Dec 2026 18:40:00 +0800</lastBuildDate><atom:link href="https://111qqz.com/tags/kernel-module/index.xml" rel="self" type="application/rss+xml"/><item><title>从 20bc:5125 到 057e:2009：追踪北通手柄在 Linux 下的 XInput 断连与修复</title><link>https://111qqz.com/2026/12/beitong-kp40c-xpad-xusb10-handshake/</link><pubDate>Tue, 01 Dec 2026 18:40:00 +0800</pubDate><author>hust.111qqz@gmail.com (111qqz)</author><guid>https://111qqz.com/2026/12/beitong-kp40c-xpad-xusb10-handshake/</guid><description>&lt;h2 class="relative group"&gt;TL;DR
+ &lt;div id="tldr" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#tldr" aria-label="锚点"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;北通鲲鹏 40（BTP-KP40C）有线插入 Linux 后，先以 XInput 身份（&lt;code&gt;20bc:5125&lt;/code&gt;）枚举成功，约 1.5 秒后设备主动断开，重新枚举为 Switch 模式（&lt;code&gt;057e:2009&lt;/code&gt;）。&lt;/li&gt;
+&lt;li&gt;根因不是 hid_nintendo 抢设备，而是原版 xpad 驱动缺少 Microsoft OS 描述符握手——设备固件把这个握手当作“我在 Windows 上”的信号，收不到就回落。&lt;/li&gt;
+&lt;li&gt;上游 v3 补丁（&lt;code&gt;[PATCH v3] Input: xpad - add support for Beitong KP series controllers&lt;/code&gt;）尚未进 mainline，CachyOS 也没有收录。&lt;/li&gt;
+&lt;li&gt;基于内核 v7.3.3 源码打补丁，通过 DKMS 安装，真实手柄 evtest 验证 47 秒全按键无断连。&lt;/li&gt;
+&lt;li&gt;重启持久化机制已确认（DKMS AUTOINSTALL + &lt;code&gt;updates/dkms&lt;/code&gt; 路径优先级），但&lt;strong&gt;未实际重启验证&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 class="relative group"&gt;背景
+ &lt;div id="背景" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#%e8%83%8c%e6%99%af" aria-label="锚点"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h2&gt;
+&lt;p&gt;机器是 ThinkPad X220，系统 CachyOS Linux，内核 &lt;code&gt;7.3.3-1-cachyos&lt;/code&gt;（Clang 23.1.4 + ThinLTO 编译）。手柄是北通鲲鹏 40（BTP-KP40C），USB-C 有线连接，目标是跑 XInput 模式，然后在 RetroArch 和 PPSSPP 里用。&lt;/p&gt;</description></item></channel></rss>

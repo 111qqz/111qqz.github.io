@@ -1,0 +1,59 @@
+grid-columns: 2
+
+original: "原版 xpad 驱动" {
+  style.stroke: "#dc2626"
+  style.bold: true
+
+  dev1: "USB 枚举 20bc:5125\nBTP-KP40A XINPUT" {
+    style.stroke: "#2563eb"
+  }
+  probe1: "xpad probe 成功\nGeneric X-Box pad" {
+    style.stroke: "#16a34a"
+  }
+  wait1: "固件等待 MS OS 请求\n约 1.5 秒超时" {
+    style.stroke: "#f59e0b"
+    style.bold: true
+  }
+  fallback1: "未收到握手 → 断开\n重枚举 057e:2009" {
+    style.stroke: "#dc2626"
+    style.bold: true
+  }
+  hid1: "hid_nintendo 接管\n不再是 XInput" {
+    style.stroke: "#dc2626"
+    style.stroke-dash: 4
+  }
+
+  dev1 -> probe1
+  probe1 -> wait1: "不发送 MS OS 请求"
+  wait1 -> fallback1: "超时"
+  fallback1 -> hid1
+}
+
+patched: "修复版 xpad 驱动" {
+  style.stroke: "#16a34a"
+  style.bold: true
+
+  dev2: "USB 枚举 20bc:5125\nBTP-KP40A XINPUT" {
+    style.stroke: "#2563eb"
+  }
+  probe2: "xpad probe\n匹配 FLAG_READ_XUSB10" {
+    style.stroke: "#16a34a"
+  }
+  os_str: "请求 1: GET_DESCRIPTOR 0xEE\n读取 OS 字符串描述符" {
+    style.stroke: "#2563eb"
+    style.bold: true
+  }
+  compat_id: "请求 2: Vendor 0xEE\nwIndex=0x0004\n读取 Extended Compat ID" {
+    style.stroke: "#2563eb"
+    style.bold: true
+  }
+  bind2: "设备保持 XInput\nevent/js 稳定" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+
+  dev2 -> probe2
+  probe2 -> os_str
+  os_str -> compat_id
+  compat_id -> bind2: "握手完成"
+}
