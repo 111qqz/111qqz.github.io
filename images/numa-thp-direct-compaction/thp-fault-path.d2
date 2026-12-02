@@ -1,0 +1,39 @@
+direction: down
+
+alloc: "NumPy 创建 ~123 MB 数组\nmadvise(MADV_HUGEPAGE)" {
+  style.bold: true
+}
+
+fault: "First Touch → Page Fault" {
+  style.stroke: "#2563eb"
+  style.bold: true
+}
+
+try_thp: "尝试本地 Node 分配 2 MiB THP" {
+  shape: diamond
+  style.stroke: "#2563eb"
+}
+
+compact_fail: "Direct Compaction（线程阻塞）\n规整失败（约 99.8%）" {
+  style.stroke: "#dc2626"
+  style.bold: true
+  style.stroke-width: 3
+}
+
+fallback_node: "Fallback：4 KiB 页面\n或远端 Node 分配" {
+  style.stroke: "#f59e0b"
+  style.bold: true
+}
+
+alloc -> fault
+fault -> try_thp
+try_thp -> fallback_node: "成功" {
+  style.stroke: "#16a34a"
+  style.stroke-dash: 4
+}
+try_thp -> compact_fail: "无连续块 + defrag=madvise" {
+  style.stroke: "#dc2626"
+}
+compact_fail -> fallback_node: "58 次 × 2.5 ms ≈ 140 ms" {
+  style.stroke: "#dc2626"
+}

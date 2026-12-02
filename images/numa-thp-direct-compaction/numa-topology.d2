@@ -1,0 +1,61 @@
+grid-columns: 2
+
+node0: "NUMA Node 0" {
+  style.stroke: "#2563eb"
+  style.bold: true
+  style.stroke-width: 3
+
+  cpu0: "CPU Socket 0\nCore 0–47" {
+    style.stroke: "#2563eb"
+    style.bold: true
+  }
+  dram0: "Local DRAM\n~756 GiB" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+  gpu03: "GPU 0–3" {
+    style.stroke: "#7c3aed"
+  }
+  nic: "NIC" {
+    style.stroke: "#7c3aed"
+  }
+
+  cpu0 -> dram0: "Local Access\n(Fast)" {
+    style.stroke: "#16a34a"
+  }
+  cpu0 -> gpu03: "" { style.stroke: "#7c3aed"; style.stroke-dash: 4 }
+}
+
+node1: "NUMA Node 1" {
+  style.stroke: "#dc2626"
+  style.bold: true
+  style.stroke-width: 3
+
+  cpu1: "CPU Socket 1\nCore 48–95" {
+    style.stroke: "#dc2626"
+    style.bold: true
+  }
+  dram1: "Local DRAM\n~756 GiB" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+  gpu47: "GPU 4–7" {
+    style.stroke: "#7c3aed"
+  }
+
+  cpu1 -> dram1: "Local Access\n(Fast)" {
+    style.stroke: "#16a34a"
+  }
+  cpu1 -> gpu47: "" { style.stroke: "#7c3aed"; style.stroke-dash: 4 }
+}
+
+node0.cpu0 -> node1.dram1: "Remote Access\n(Slower, via UPI)" {
+  style.stroke: "#f59e0b"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
+node1.cpu1 -> node0.dram0: "Remote Access\n(Slower, via UPI)" {
+  style.stroke: "#f59e0b"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
