@@ -1,0 +1,59 @@
+direction: down
+
+roofline: "Roofline Model (A100 FP32)" {
+  direction: right
+
+  bw_roof: "Bandwidth Roof\n(斜线区域)" {
+    style.stroke: "#2563eb"
+    style.bold: true
+  }
+
+  ridge: "Ridge Point\n~12.5 FLOP/Byte" {
+    style.stroke: "#f59e0b"
+    style.bold: true
+  }
+
+  compute_roof: "Compute Roof\n19.5 TFLOPS" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+
+  bw_roof -> ridge
+  ridge -> compute_roof
+}
+
+kernels: "" {
+  label: ""
+  grid-columns: 3
+
+  kernel_a: "Kernel A\n接近 BW Roof\nDRAM ~85%" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+
+  kernel_b: "Kernel B\n接近 Compute Roof\nCompute ~90%" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+
+  kernel_c: "Kernel C\n远低于两个 Roof\nCompute 8%\nDRAM 15%" {
+    style.stroke: "#dc2626"
+    style.bold: true
+    style.stroke-width: 3
+  }
+}
+
+kernels.kernel_a -> roofline.bw_roof: "差距小" {
+  style.stroke: "#16a34a"
+  style.stroke-dash: 4
+}
+
+kernels.kernel_b -> roofline.compute_roof: "差距小" {
+  style.stroke: "#16a34a"
+  style.stroke-dash: 4
+}
+
+kernels.kernel_c -> roofline.bw_roof: "差距大" {
+  style.stroke: "#dc2626"
+  style.stroke-width: 2
+}

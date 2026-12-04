@@ -1,0 +1,50 @@
+grid-columns: 2
+
+serial: "串行依赖访存" {
+  style.stroke: "#dc2626"
+  style.bold: true
+  style.stroke-width: 2
+
+  direction: down
+
+  req1: "发出 A[i], 等待 ~400ns" {
+    style.stroke: "#dc2626"
+  }
+  req2: "a 返回, 发出 B[a]\n等待 ~400ns" {
+    style.stroke: "#dc2626"
+  }
+  req3: "b 返回, 发出 C[b]\n等待 ~400ns" {
+    style.stroke: "#dc2626"
+  }
+  done1: "总计 ~1200ns (并发=1)" {
+    style.stroke: "#dc2626"
+    style.bold: true
+  }
+
+  req1 -> req2: "依赖"
+  req2 -> req3: "依赖"
+  req3 -> done1
+}
+
+independent: "独立访存" {
+  style.stroke: "#16a34a"
+  style.bold: true
+  style.stroke-width: 2
+
+  direction: down
+
+  reqs: "同时发出 A[i], B[i], C[i]\n三个请求并发在途" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+  wait_node: "等待 ~400ns\n(请求重叠)" {
+    style.stroke: "#16a34a"
+  }
+  done2: "总计 ~400ns (并发=3)" {
+    style.stroke: "#16a34a"
+    style.bold: true
+  }
+
+  reqs -> wait_node
+  wait_node -> done2
+}

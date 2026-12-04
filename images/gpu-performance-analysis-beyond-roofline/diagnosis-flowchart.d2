@@ -1,0 +1,75 @@
+direction: down
+
+start_node: "Kernel 性能\n不符合预期" {
+  style.stroke: "#dc2626"
+  style.bold: true
+  style.stroke-width: 3
+}
+
+estimate: "估算理论上限\n(Roofline / AI)" {
+  style.stroke: "#2563eb"
+}
+
+check_tp: "检查 Compute / DRAM\nThroughput" {
+  style.stroke: "#2563eb"
+}
+
+start_node -> estimate
+estimate -> check_tp
+
+grid-columns: 3
+
+compute_high: "计算 Pipeline\n接近饱和？" {
+  style.stroke: "#f59e0b"
+  style.bold: true
+}
+
+dram_high: "DRAM Throughput\n接近上限？" {
+  style.stroke: "#f59e0b"
+  style.bold: true
+}
+
+both_low: "两者都低？" {
+  style.stroke: "#dc2626"
+  style.bold: true
+}
+
+check_tp -> compute_high
+check_tp -> dram_high
+check_tp -> both_low
+
+opt_compute: "Compute\nThroughput-bound\n低精度、Tensor Core" {
+  style.stroke: "#16a34a"
+}
+
+opt_bw: "Memory\nBandwidth-bound\nFusion、减少搬运" {
+  style.stroke: "#16a34a"
+}
+
+deep_check: "深入检查\nGrid Size / Waves\nEligible Warps\nStall Reasons\nBank Conflicts" {
+  style.stroke: "#dc2626"
+  style.bold: true
+}
+
+compute_high -> opt_compute
+dram_high -> opt_bw
+both_low -> deep_check
+
+hypothesis: "形成瓶颈假设\n针对性优化\n测量 Latency" {
+  style.stroke: "#2563eb"
+  style.bold: true
+}
+
+reprofile: "重新 Profiling\n识别新的瓶颈" {
+  style.stroke: "#2563eb"
+}
+
+deep_check -> hypothesis
+opt_compute -> reprofile
+opt_bw -> reprofile
+hypothesis -> reprofile
+
+reprofile -> start_node: "迭代" {
+  style.stroke: "#2563eb"
+  style.stroke-dash: 4
+}
