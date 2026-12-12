@@ -1,0 +1,67 @@
+grid-columns: 2
+
+wrong: "Global Barrier" {
+  style.stroke: "#dc2626"
+  style.stroke-width: 2
+
+  direction: down
+
+  ua: "Update(A) ████████████" {
+    style.stroke: "#f59e0b"
+  }
+  ub: "Update(B) ██████" {
+    style.stroke: "#f59e0b"
+  }
+  uc: "Update(C) ████████" {
+    style.stroke: "#f59e0b"
+  }
+  barrier: "Global Barrier\n(wait all updates)" {
+    style.bold: true
+    style.stroke: "#dc2626"
+    style.stroke-width: 3
+  }
+  ra: "Run(A)" { style.stroke: "#2563eb" }
+  rb: "Run(B)" { style.stroke: "#2563eb" }
+  rc: "Run(C)" { style.stroke: "#2563eb" }
+
+  ua -> barrier
+  ub -> barrier
+  uc -> barrier
+  barrier -> ra
+  barrier -> rb
+  barrier -> rc
+}
+
+correct: "Per-model Dependency" {
+  style.stroke: "#16a34a"
+  style.stroke-width: 2
+
+  direction: down
+
+  ua: "Update(A) ████████████" {
+    style.stroke: "#f59e0b"
+  }
+  ub: "Update(B) ██████" {
+    style.stroke: "#f59e0b"
+  }
+  uc: "Update(C) ████████" {
+    style.stroke: "#f59e0b"
+  }
+
+  ra: "Run(A)" { style.stroke: "#2563eb" }
+  rb: "Run(B)" { style.stroke: "#2563eb" }
+  rc: "Run(C)" { style.stroke: "#2563eb" }
+
+  join_node: "Join (collect results)" {
+    style.bold: true
+    style.stroke: "#16a34a"
+    style.stroke-width: 3
+  }
+
+  ua -> ra
+  ub -> rb
+  uc -> rc
+  ra -> join_node
+  rb -> join_node
+  rc -> join_node
+}

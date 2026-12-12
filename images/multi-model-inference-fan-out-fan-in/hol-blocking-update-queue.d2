@@ -1,0 +1,49 @@
+direction: down
+
+grid-columns: 2
+
+request_side: "Request Arrives" {
+  style.stroke: "#2563eb"
+  style.stroke-width: 2
+
+  direction: down
+
+  request: "New Request\nfor Model A" {
+    style.bold: true
+    style.stroke: "#2563eb"
+    style.stroke-width: 3
+  }
+
+  run_a: "Run(A) blocked!\nWaiting for Update(A)\nwhich is stuck behind\nB, C, D in queue" {
+    style.bold: true
+    style.stroke: "#dc2626"
+    style.stroke-width: 3
+  }
+
+  request -> run_a: "needs state"
+}
+
+queue_side: "Background Update Queue" {
+  style.stroke: "#f59e0b"
+  style.stroke-width: 2
+
+  direction: down
+
+  ub: "Update(B)" { style.stroke: "#666" }
+  uc: "Update(C)" { style.stroke: "#666" }
+  ud: "Update(D)" { style.stroke: "#666" }
+  ua: "Update(A)" {
+    style.bold: true
+    style.stroke: "#dc2626"
+    style.stroke-width: 3
+  }
+
+  ub -> uc: "FIFO"
+  uc -> ud: "FIFO"
+  ud -> ua: "FIFO"
+}
+
+queue_side.ua -> request_side.run_a: "data dependency" {
+  style.stroke: "#dc2626"
+  style.stroke-width: 2
+}

@@ -1,0 +1,53 @@
+direction: right
+
+cpu: CPU Thread {
+  style.stroke: "#2563eb"
+  style.stroke-width: 2
+
+  direction: right
+
+  enq_a: "Enqueue\nRun(A)"
+  enq_b: "Enqueue\nRun(B)"
+  enq_c: "Enqueue\nRun(C)"
+  wait_all: "Wait All" {
+    style.bold: true
+    style.stroke: "#16a34a"
+    style.stroke-width: 3
+  }
+  collect: "Collect\nResults"
+
+  enq_a -> enq_b -> enq_c -> wait_all -> collect
+}
+
+gpu: GPU Streams {
+  style.stroke: "#f59e0b"
+  style.stroke-width: 2
+
+  direction: right
+
+  sa: "Stream A: ██████ Run(A)"
+  sb: "Stream B: ██████ Run(B)"
+  sc: "Stream C: ██████ Run(C)"
+}
+
+cpu.enq_a -> gpu.sa: "submit" {
+  style.stroke-dash: 4
+}
+cpu.enq_b -> gpu.sb: "submit" {
+  style.stroke-dash: 4
+}
+cpu.enq_c -> gpu.sc: "submit" {
+  style.stroke-dash: 4
+}
+gpu.sa -> cpu.wait_all: "done" {
+  style.stroke-dash: 4
+  style.stroke: "#16a34a"
+}
+gpu.sb -> cpu.wait_all: "done" {
+  style.stroke-dash: 4
+  style.stroke: "#16a34a"
+}
+gpu.sc -> cpu.wait_all: "done" {
+  style.stroke-dash: 4
+  style.stroke: "#16a34a"
+}
