@@ -1,0 +1,20 @@
+direction: down
+
+app_pytorch: "Application Tensor ≈ 2.4 GiB\n→ PyTorch 向上取整 → cudaHostAlloc(4 GiB)" {
+  style.stroke: "#2563eb"
+  style.bold: true
+}
+
+driver_gup: "NVIDIA Driver: 完整 GUP 失败(元数据 8 MiB > 上限)\n→ 分批重试 每批 2 GiB\n→ Linux GUP kcalloc(524288 × 8) = 4 MiB 临时 VMA 数组" {
+  style.stroke: "#f59e0b"
+  style.bold: true
+}
+
+buddy_fail: "Buddy Allocator: order-10 (需连续 4 MiB 物理内存)\n所有 NUMA Node order-10 空闲块 = 0 → 分配失败" {
+  style.stroke: "#dc2626"
+  style.bold: true
+  style.stroke-width: 3
+}
+
+app_pytorch -> driver_gup: "cudaHostAlloc()"
+driver_gup -> buddy_fail: "kcalloc() → alloc_pages(order=10)"
